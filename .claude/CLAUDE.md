@@ -9,18 +9,18 @@
 
 Pages load `assets/site.css?v=<hash>`, where the hash is the first 12 characters of the file's SHA-256. After changing `site.css`, update the `?v=` value on every HTML page.
 
-`assets/site.js` and `assets/dots.js` use the same `?v=` scheme. After changing either, update its value on every HTML page too.
+`assets/site.js` uses the same `?v=` scheme. After changing it, update its value on every HTML page too. The profile photos use an 8-character hash of their own file.
 
 ## Design
 
-The look follows Homelab Home: Geist fonts (`assets/fonts/`, OFL), neutral grays, tiles, pills, an island, and an animated dot field. The island is the floating pill with the latest post (class `notch`). Keep it floating: a notch joined to the top edge goes wrong on some devices. Every page repeats the same header, footer, and dot canvases; copy them from an existing page.
+The look follows Porch, the homelab start page: warm paper, serif headings (Iowan Old Style, then Palatino and Georgia), an olive accent, soft pills and chips, and system fonts only, so the site loads no font files. Paper is the light theme and ink the dark one; the tokens are on `:root` in `site.css`. Every page repeats the same header and footer; copy them from an existing page.
 
-- Dots fade behind bare text, with no hard edge. `dots.js` does this for every text node on its own (`FADE` and `UNDER` set the distance and the strength). Text on an opaque panel is skipped: when you add a new kind of panel, add its selector to `PANELS` in `dots.js`.
-- The profile photos have the avatar tile color (`--muted`) baked in as their backdrop, one per theme.
+- Post and page body text (`.prose`) is serif, for long reading. The rest of the interface is sans.
+- The first paragraph of a post gets an olive drop cap (`.post-body`), also after an `.update` note.
+- The profile photos have the avatar tile color (`--surface`) baked in as their backdrop, one per theme.
 
 ## Adding a post
 
-1. Copy an existing post in `posts/` and change the text.
-2. Add it at the top of `POSTS` in `assets/site.js` (the island's list), then update the `site.js` `?v=` value on every page.
-3. Add its tile to `index.html` (newest six only), `posts.html`, and `search.html`.
-4. Update the post count in the badge on `index.html`.
+1. Copy the newest post in `posts/` and change the text. Under the title, set the date and the reading time (words / 220, rounded) in the chips. Point its "Older" link at the post it replaces as newest.
+2. Add its tile to `index.html` (newest six only), `posts.html`, and `search.html`.
+3. Update the post count chip on `index.html`.
