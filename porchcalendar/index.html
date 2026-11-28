@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Porch Calendar, a shared household calendar that runs at home."><title>Porch Calendar · Zach Vivier</title><link rel="icon" href="../favicon.svg?v=4" type="image/svg+xml"><script>try{document.documentElement.dataset.theme=localStorage.getItem('zv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script><link rel="stylesheet" href="../assets/site.css?v=13f3f8cbd329"><script defer src="../assets/site.js?v=28a760c1bcda"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="logo" href="../index.html">zach vivier</a><nav class="tools" aria-label="Main navigation"><a class="pill" href="../posts.html">Posts</a><a class="pill" href="../apps/" aria-current="page">Apps</a><a class="pill" href="../about.html">About</a><a class="pill icon-btn" href="../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a><button class="pill icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav></header>
+<main id="main">
+<article class="page post"><a class="breadcrumb" href="../apps/">Home / Apps / Porch Calendar</a>
+<h1>Porch Calendar</h1>
+<div class="prose post-body">
+<p>Porch Calendar is a shared calendar for my wife and me. It is a web app that runs on the Framework desktop in my house, answers only on my Tailnet, and saves to the iPhone Home Screen. It takes its look from Porch, the start page for my homelab.</p>
+<p>I built it with Claude. The first version came together on November 26, 2026, and most of what is below followed within a day. Unlike <a href="../posts/moving-off-testflight.html">my three earlier apps</a>, it never was an iPhone app.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Day and month views</strong>, with the forecast beside the day’s events.</li>
+<li><strong>Shared events.</strong> Each one shows who added it and can have its own color.</li>
+<li><strong>Repeating events and alerts.</strong> Change one date, that date and all after it, or the whole series.</li>
+<li><strong>Apple Calendar import.</strong> It reads an exported file and previews it before adding anything. It is a one-time copy, not a sync.</li>
+<li><strong>Search</strong> across every event’s title and notes.</li>
+<li><strong>A widget</strong> for the Home Screen, made with the free Scriptable app.</li>
+<li><strong>Color sets</strong>, light and dark, and an option to go dark at night.</li>
+<li><strong>Cats.</strong> If an event names Finn, Fern, or Frank, that cat’s face appears on the date. On a birthday, the cat gets a party hat.</li>
+</ul>
+<h2>An assistant that has to ask</h2>
+<p>I can type “Dentist next Tuesday at 3” or ask when something is. Claude Haiku 5.5 handles these requests. It can look events up, but it cannot write to the calendar. To add, change, or delete, it proposes. The app then shows a card, and nothing happens until one of us taps it.</p>
+<p>That limit also covers text hidden in an event. A note could tell the assistant to delete everything. Claude tested exactly that with made-up events: the assistant changed nothing and said so.</p>
+<p>It is the one part that sends event details outside the house. When someone uses it, the message and the events it looks up go to Anthropic. In testing, a message cost about a tenth of a cent.</p>
+<p>I also wanted to see what had been changed, and how. A log, kept for 90 days, records each change and whether it came from the editor, an assistant card, or a script.</p>
+<h2>What using it turned up</h2>
+<p>I asked, “When is Frank’s birthday?” The assistant couldn’t find it. The event was titled “Frank Bday!” and the search wanted every word to match. Now, when nothing matches every word, it looks at events that match any of them, and it knows titles are often abbreviated. Our test events had not been as lazy as our real ones.</p>
+<p>My folding phone caused the most trouble. It keeps a strip down one side for the clock and battery, and the app puts a column of buttons there. On my phone, that strip first showed up as a blank block of color. Screenshots and a screen recording gave Claude the symptoms, and a Claude session on my Mac reproduced several of them in the phone simulator. A good repro still beats a good guess.</p>
+<h2>Where it runs</h2>
+<p>The calendar is a small Python server with a SQLite database. The weather comes from Open-Meteo, with our location rounded to about a kilometer, and alerts go through Apple’s push service. It is still a prototype: the editor can’t make an event that spans several days, it needs the Tailnet to load or save, and it doesn’t sync with iCloud or Google.</p>
+<p>Its code is private for now.</p>
+</div></article>
+</main>
+<footer><span>Zach Vivier</span><nav aria-label="Footer"><a href="../about.html">About</a><a href="https://github.com/zachvivier">GitHub</a><a href="https://www.linkedin.com/in/zachvivier">LinkedIn</a></nav></footer>
+</body></html>
